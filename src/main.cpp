@@ -14,6 +14,7 @@ int main()
     const int screenHeight = 450;
     const int groundY = 360;
 
+    // Initialize window
     InitWindow(screenWidth, screenHeight, "OASIS DINO RUN");
     SetTargetFPS(60);
 
@@ -23,6 +24,7 @@ int main()
 
     // Initialize obstacles
     Obstacle obstacles[NUMBER_OF_OBSTACLES];
+
     PlaceObstacle(obstacles, screenWidth, groundY);
     LoadObstacleTexture();
 
@@ -30,7 +32,7 @@ int main()
     Score score;
     InitScore(score);
 
-    // Initial game state
+    // Set initial game state
     GameState gameState = GameState::MENU;
 
     // Main game loop
@@ -38,7 +40,7 @@ int main()
     {
         float deltaTime = GetFrameTime();
 
-        // Update section
+        // Update game
         switch (gameState)
         {
         case GameState::MENU:
@@ -61,16 +63,12 @@ int main()
 
         case GameState::PLAYING:
 
-            // Update dinosaur movement
             UpdateDinosaur(dino);
 
-            // Update obstacle movement
             UpdateObstacle(obstacles, screenWidth);
 
-            // Update score
             UpdateScore(score, deltaTime);
 
-            // Check for collision
             updateGame(
                 gameState,
                 dino,
@@ -99,12 +97,12 @@ int main()
             break;
         }
 
-        // Drawing section
+        // Draw everything
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
 
-        // Ground
+        // Draw ground
         DrawLine(
             0,
             groundY,
@@ -145,12 +143,12 @@ int main()
         EndDrawing();
     }
 
-    // Clean up resources
+    // Release textures
     UnloadDinosaur(dino);
     UnloadObstacleTexture();
 
+    // Close game window
     CloseWindow();
 
     return 0;
 }
-
